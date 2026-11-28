@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220">
+  <rect width="360" height="220" fill="#FAF6EE"/>
+  <rect x="10" y="10" width="340" height="200" fill="none" stroke="#182947" stroke-width="2.5"/>
+  <!-- 复古宽银幕框 -->
+  <rect x="30" y="34" width="160" height="106" fill="#182947"/>
+  <rect x="38" y="42" width="144" height="90" fill="#FAF6EE"/>
+  <polygon points="98,68 98,106 130,87" fill="#D63A22"/>
+  <line x1="30" y1="154" x2="190" y2="154" stroke="#182947" stroke-width="2"/>
+  <circle cx="52" cy="174" r="10" fill="none" stroke="#182947" stroke-width="2.5"/>
+  <circle cx="84" cy="174" r="10" fill="none" stroke="#5C7C99" stroke-width="2.5"/>
+  <rect x="112" y="166" width="78" height="16" fill="#D63A22"/>
+  <!-- 智能信号塔与星图 -->
+  <circle cx="272" cy="86" r="46" fill="none" stroke="#5C7C99" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="272" cy="86" r="24" fill="none" stroke="#182947" stroke-width="2.5"/>
+  <circle cx="272" cy="86" r="8" fill="#D63A22"/>
+  <circle cx="236" cy="54" r="5" fill="#182947"/>
+  <circle cx="308" cy="58" r="5" fill="#182947"/>
+  <circle cx="242" cy="122" r="5" fill="#5C7C99"/>
+  <circle cx="304" cy="120" r="5" fill="#D63A22"/>
+  <line x1="272" y1="86" x2="236" y2="54" stroke="#182947" stroke-width="1.8"/>
+  <line x1="272" y1="86" x2="308" y2="58" stroke="#182947" stroke-width="1.8"/>
+  <line x1="272" y1="86" x2="242" y2="122" stroke="#5C7C99" stroke-width="1.8"/>
+  <line x1="272" y1="86" x2="304" y2="120" stroke="#D63A22" stroke-width="1.8"/>
+  <rect x="218" y="156" width="110" height="28" fill="#182947"/>
+  <text x="273" y="175" text-anchor="middle" fill="#FAF6EE" font-family="sans-serif" font-size="12" font-weight="700">超清影音与智能解锁</text>
+</svg>

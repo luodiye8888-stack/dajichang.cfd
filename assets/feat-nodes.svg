@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120">
+  <rect width="240" height="120" fill="#FAF6EE"/>
+  <circle cx="120" cy="60" r="42" fill="none" stroke="#182947" stroke-width="3"/>
+  <ellipse cx="120" cy="60" rx="22" ry="42" fill="none" stroke="#5C7C99" stroke-width="1.8"/>
+  <line x1="78" y1="60" x2="162" y2="60" stroke="#182947" stroke-width="2"/>
+  <line x1="86" y1="40" x2="154" y2="40" stroke="#5C7C99" stroke-width="1.4"/>
+  <line x1="86" y1="80" x2="154" y2="80" stroke="#5C7C99" stroke-width="1.4"/>
+  <circle cx="48" cy="36" r="7" fill="#D63A22"/>
+  <circle cx="192" cy="36" r="7" fill="#182947"/>
+  <circle cx="192" cy="84" r="7" fill="#D63A22"/>
+  <circle cx="48" cy="84" r="7" fill="#5C7C99"/>
+  <line x1="55" y1="38" x2="88" y2="50" stroke="#D63A22" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="185" y1="38" x2="152" y2="50" stroke="#182947" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="185" y1="82" x2="152" y2="70" stroke="#D63A22" stroke-width="2" stroke-dasharray="4 3"/>
+</svg>

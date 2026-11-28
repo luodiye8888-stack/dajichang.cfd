@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地区代理可用性检测 — 大机场航道诊断台</title>
+  <meta name="description" content="大机场地区代理可用性在线检测工具，帮助快速区分网络管理员主动禁止代理连接与受到中国防火长城跨境连接限制，并生成针对性接入方案。">
+  <link rel="canonical" href="https://dajichang.cfd/tongdao-ceping.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html">
+        <span class="brand-emblem">航</span>
+        <span>大机场</span>
+        <span class="brand-tag">航道检测</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">返回首页</a>
+        <a href="index.html#download">客户端下载</a>
+        <a href="index.html#pricing">机票套餐</a>
+        <a href="hangkong-baokan.html" class="nav-highlight">推荐资讯</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">大机场首页</a> / 地区代理可用性检测</div>
+      <h1>地区代理可用性检测与封锁类型诊断</h1>
+      <p style="margin:0;color:var(--ink-muted);max-width:64ch;">当您发现海外网页无法打开或代理软件连接超时，请使用下方检票诊断台。本工具将结合浏览器实时连通性探测与您所处的网络特征，清晰区分「网络管理员主动禁止代理连接」与「受到中国防火长城跨境连接限制」。</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="diag-panel">
+      <div class="hero-meta-strip">
+        <span class="stamp-badge">检票诊断台 · 编号 03</span>
+        <span class="mono-code">全程本地运行 · 不上传隐私</span>
+      </div>
+
+      <h2 style="margin:0 0 10px;font-size:1.3rem;">第一步：勾选您当前的网络环境与故障现象（可多选）</h2>
+      <p style="margin:0;color:var(--ink-muted);font-size:0.94rem;">系统将综合您的勾选与下方实时探针结果，加盖专属航道诊断印章。</p>
+
+      <div class="diag-options" id="symptom-list">
+        <label class="diag-option">
+          <input type="checkbox" value="admin_portal">
+          <span>连接无线网络或网线后，必须先经过企业/校园认证网页登录，或浏览器提示安全网关拦截</span>
+        </label>
+        <label class="diag-option">
+          <input type="checkbox" value="admin_app">
+          <span>打开代理客户端时直接提示端口被拒、软件闪退，或切换手机流量后立刻恢复正常</span>
+        </label>
+        <label class="diag-option">
+          <input type="checkbox" value="gfw_direct">
+          <span>国内网站全部秒开，但海外搜索引擎、海外视频平台与国际学术站点持续转圈或重置连接</span>
+        </label>
+        <label class="diag-option">
+          <input type="checkbox" value="gfw_peak">
+          <span>家庭宽带或手机流量下白天勉强能连，一到晚间 20 点后国际线路严重丢包、测速归零</span>
+        </label>
+        <label class="diag-option">
+          <input type="checkbox" value="admin_cert">
+          <span>访问常规加密网页时偶尔出现陌生机构签发的安全证书提醒，或公司电脑装有统一安全管控软件</span>
+        </label>
+        <label class="diag-option">
+          <input type="checkbox" value="gfw_dns">
+          <span>未开启加密代理时，部分海外域名解析失败或被定向到错误地址，开启加密专线后恢复</span>
+        </label>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+        <button type="button" class="btn btn-primary" id="run-diag-btn">开始实时航道探测并生成诊断章</button>
+        <a class="btn btn-secondary" href="index.html">返回大机场首页</a>
+      </div>
+
+      <div class="probe-grid" aria-live="polite">
+        <div class="probe-box">
+          <div class="probe-title">当前网络在线状态</div>
+          <div class="probe-val" id="probe-online">等待检测</div>
+        </div>
+        <div class="probe-box">
+          <div class="probe-title">境内基础通信延迟</div>
+          <div class="probe-val" id="probe-cn">等待检测</div>
+        </div>
+        <div class="probe-box">
+          <div class="probe-title">境外直连连通探测</div>
+          <div class="probe-val" id="probe-global">等待检测</div>
+        </div>
+      </div>
+
+      <div id="diag-output" class="stamp-result" style="display:none;">
+        <div class="stamp-seal" id="result-seal">诊断结论</div>
+        <h3 id="result-title" style="margin:0 0 10px;font-size:1.3rem;"></h3>
+        <p id="result-summary" style="margin:0 0 14px;color:var(--navy);"></p>
+        <div style="border-top:1.5px dashed var(--navy);padding-top:14px;">
+          <h4 style="margin:0 0 8px;font-size:1rem;color:var(--vermilion);">建议采取的通航方案：</h4>
+          <ul id="result-advice" style="margin:0 0 18px;padding-left:20px;"></ul>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a class="btn btn-primary" href="https://cola.flyvaff.com/#/register/?code=ZUwI0gXX" rel="nofollow" target="_blank">立即注册大机场专线通道</a>
+            <a class="btn btn-secondary" href="index.html#download">前往下载全平台客户端</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="boarding-grid-3" style="margin-bottom:56px;">
+      <article class="boarding-pass">
+        <div class="bp-top-bar">
+          <span>常见场景 · 甲</span>
+          <span>局域网策略</span>
+        </div>
+        <div class="bp-body">
+          <h3>网络管理员主动禁止代理连接</h3>
+          <p>常见于写字楼企业内网、高校认证校园网、酒店或机场公共无线。管理员通过下一代防火墙封锁非常规端口、识别代理握手特征，或在终端强制下发审计策略，导致常规节点无法建立握手。</p>
+        </div>
+        <div class="bp-tear-line" aria-hidden="true"></div>
+        <div class="bp-stub">
+          <div class="bp-stub-meta">
+            <span>典型特征：切手机流量即通</span>
+            <span>应对：换用标准网页端口隧道</span>
+          </div>
+          <div class="bp-barcode" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <article class="boarding-pass">
+        <div class="bp-top-bar is-featured">
+          <span>常见场景 · 乙</span>
+          <span>跨境阻断</span>
+        </div>
+        <div class="bp-body">
+          <h3>受到中国防火长城跨境连接限制</h3>
+          <p>常见于家庭宽带与三大运营商手机流量。国内网站访问完全正常，但国际出口存在域名污染、跨境连接重置与晚高峰国际方向限速丢包，必须借助具备专线中转能力的正规节点才能稳定通航。</p>
+        </div>
+        <div class="bp-tear-line" aria-hidden="true"></div>
+        <div class="bp-stub">
+          <div class="bp-stub-meta">
+            <span>典型特征：国内快、海外断</span>
+            <span>应对：启用大机场双向专线</span>
+          </div>
+          <div class="bp-barcode" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <article class="boarding-pass">
+        <div class="bp-top-bar">
+          <span>常见场景 · 丙</span>
+          <span>双重叠加</span>
+        </div>
+        <div class="bp-body">
+          <h3>局域网管控与跨境限制同时存在</h3>
+          <p>部分高校宿舍与外企办公区既存在本地网关端口限制，又位于跨境出口之下。此时建议优先选择大机场自带的混淆加密专线协议，并开启客户端内置智能分流，避免内网系统误判。</p>
+        </div>
+        <div class="bp-tear-line" aria-hidden="true"></div>
+        <div class="bp-stub">
+          <div class="bp-stub-meta">
+            <span>典型特征：多设备均异常</span>
+            <span>应对：使用标准 443 加密端口</span>
+          </div>
+          <div class="bp-barcode" aria-hidden="true"></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">大机场 · 全球专线网络加速</div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="sitemap.html">网站地图</a>
+        <a href="about.html">关于我们</a>
+        <a href="terms.html">服务条款</a>
+        <a href="privacy.html">隐私政策</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('run-diag-btn');
+      var onlineEl = document.getElementById('probe-online');
+      var cnEl = document.getElementById('probe-cn');
+      var globalEl = document.getElementById('probe-global');
+      var outputEl = document.getElementById('diag-output');
+      var sealEl = document.getElementById('result-seal');
+      var titleEl = document.getElementById('result-title');
+      var summaryEl = document.getElementById('result-summary');
+      var adviceEl = document.getElementById('result-advice');
+
+      function probeUrl(url, timeoutMs) {
+        return new Promise(function (resolve) {
+          var start = Date.now();
+          var done = false;
+          var timer = setTimeout(function () {
+            if (!done) {
+              done = true;
+              resolve({ ok: false, ms: timeoutMs });
+            }
+          }, timeoutMs);
+
+          fetch(url, { mode: 'no-cors', cache: 'no-store' })
+            .then(function () {
+              if (!done) {
+                done = true;
+                clearTimeout(timer);
+                resolve({ ok: true, ms: Date.now() - start });
+              }
+            })
+            .catch(function () {
+              if (!done) {
+                done = true;
+                clearTimeout(timer);
+                resolve({ ok: false, ms: Date.now() - start });
+              }
+            });
+        });
+      }
+
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        btn.textContent = '正在执行航道探测，请稍候...';
+        onlineEl.textContent = navigator.onLine ? '已接入本地网络' : '当前处于离线状态';
+        cnEl.textContent = '探测中...';
+        globalEl.textContent = '探测中...';
+
+        var checked = Array.prototype.slice.call(document.querySelectorAll('#symptom-list input:checked'))
+          .map(function (el) { return el.value; });
+
+        var adminScore = 0;
+        var gfwScore = 0;
+        checked.forEach(function (v) {
+          if (v.indexOf('admin_') === 0) adminScore += 2;
+          if (v.indexOf('gfw_') === 0) gfwScore += 2;
+        });
+
+        Promise.all([
+          probeUrl('https://www.baidu.com/favicon.ico?t=' + Date.now(), 3200),
+          probeUrl('https://www.google.com/favicon.ico?t=' + Date.now(), 3200)
+        ]).then(function (results) {
+          var cnRes = results[0];
+          var glRes = results[1];
+
+          cnEl.textContent = cnRes.ok ? ('连通正常（约 ' + cnRes.ms + ' 毫秒）') : '探测受阻或超时';
+          globalEl.textContent = glRes.ok ? ('可直连（约 ' + glRes.ms + ' 毫秒）') : '直连受阻（连接超时或重置）';
+
+          if (!cnRes.ok && !glRes.ok) {
+            adminScore += 2;
+          } else if (cnRes.ok && !glRes.ok) {
+            gfwScore += 3;
+          }
+
+          var sealText = '';
+          var titleText = '';
+          var summaryText = '';
+          var adviceList = [];
+
+          if (adminScore > gfwScore && adminScore >= 2) {
+            sealText = '检票印章：局域网管理员主动禁止代理';
+            titleText = '高度疑似：网络管理员主动禁止代理连接';
+            summaryText = '根据您的网络特征与探测结果，当前环境极可能部署了企业防火墙、校园认证网关或公共无线策略封堵，主动拦截了常见代理协议与非常规端口。';
+            adviceList = [
+              '先将手机切换至运营商移动蜂窝网络测试，若立刻恢复通畅，即可 100% 确认属于当前局域网管理员限制。',
+              '在公司或校园网内使用时，建议选用大机场支持标准 443 加密端口伪装的专线节点，避免触发传统端口封禁。',
+              '切勿在装有企业强制安全监控的办公电脑上随意修改底层网卡驱动，优先使用官方绿色便携版客户端并开启规则分流。'
+            ];
+          } else if (gfwScore >= adminScore && gfwScore >= 2) {
+            sealText = '检票印章：跨境连接受防火长城限制';
+            titleText = '高度疑似：受到中国防火长城跨境连接限制';
+            summaryText = '您的境内基础网络通畅，但境外直连探测受阻或出现明显丢包特征，这是典型的跨境线路阻断、域名解析污染或国际出口晚高峰拥堵现象。';
+            adviceList = [
+              '普通直连海外服务器极易在晚高峰被限速或中断，建议直接使用大机场境内多线入口转发的国际专线通道。',
+              '在客户端内启用「智能分流模式」，确保国内流量直连不绕路，海外流量走加密专线并由远端纯净解析域名。',
+              '若您有追剧、学术检索或人工智能对话需求，优先选择香港、日本、新加坡或美国原生直飞节点。'
+            ];
+          } else if (cnRes.ok && glRes.ok) {
+            sealText = '检票印章：当前航道已处于畅通状态';
+            titleText = '检测通过：您当前的国际网络连通性良好';
+            summaryText = '境内与境外探测均成功返回。如果您已经开启了代理工具，说明当前通道正常；若仍觉得视频加载偏慢或晚高峰波动，可升级至大机场低延迟专线进一步提速。';
+            adviceList = [
+              '如需更低的跨境延迟与原生流媒体解锁能力，可注册大机场体验全天候不限速专线。',
+              '定期在客户端内执行一键延迟测速，自动锁定当前运营商最优入口。'
+            ];
+          } else {
+            sealText = '检票印章：复合型网络受限';
+            titleText = '检测到局域网限制与跨境阻断并存';
+            summaryText = '当前环境下同时存在本地网络策略收紧与跨境连接受阻特征，建议优先核对基础联网认证状态后再接入高隐蔽性专线。';
+            adviceList = [
+              '先确认浏览器已完成校园网或公共无线登录认证，确保境内网页能够正常打开。',
+              '随后安装大机场全平台专属客户端，选择标注「抗封锁专线」的亚太节点进行接入。'
+            ];
+          }
+
+          sealEl.textContent = sealText;
+          titleEl.textContent = titleText;
+          summaryEl.textContent = summaryText;
+          adviceEl.innerHTML = adviceList.map(function (item) {
+            return '<li style="margin-bottom:6px;">' + item + '</li>';
+          }).join('');
+
+          outputEl.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = '重新执行航道探测';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

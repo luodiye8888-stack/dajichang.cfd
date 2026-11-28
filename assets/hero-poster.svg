@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" width="420" height="460">
+  <rect width="420" height="460" fill="#FAF6EE"/>
+  <rect x="14" y="14" width="392" height="432" fill="none" stroke="#182947" stroke-width="3"/>
+  <rect x="22" y="22" width="376" height="416" fill="none" stroke="#5C7C99" stroke-width="1"/>
+  <!-- 复古航空太阳圆盘 -->
+  <circle cx="295" cy="128" r="56" fill="#D63A22"/>
+  <!-- 地球经纬线轮廓 -->
+  <circle cx="210" cy="240" r="128" fill="#FAF6EE" stroke="#182947" stroke-width="3"/>
+  <ellipse cx="210" cy="240" rx="64" ry="128" fill="none" stroke="#5C7C99" stroke-width="1.8"/>
+  <ellipse cx="210" cy="240" rx="110" ry="128" fill="none" stroke="#5C7C99" stroke-width="1.2"/>
+  <line x1="82" y1="240" x2="338" y2="240" stroke="#182947" stroke-width="2"/>
+  <line x1="94" y1="184" x2="326" y2="184" stroke="#5C7C99" stroke-width="1.5"/>
+  <line x1="94" y1="296" x2="326" y2="296" stroke="#5C7C99" stroke-width="1.5"/>
+  <line x1="210" y1="112" x2="210" y2="368" stroke="#182947" stroke-width="2"/>
+  <!-- 跨洋航线弧线 -->
+  <path d="M 70 300 Q 190 120 350 155" fill="none" stroke="#D63A22" stroke-width="3.5" stroke-dasharray="8 6"/>
+  <circle cx="70" cy="300" r="6" fill="#182947"/>
+  <circle cx="350" cy="155" r="6" fill="#D63A22"/>
+  <!-- 1960年代喷气客机剪影 -->
+  <g transform="translate(232,162) rotate(-22)">
+    <polygon points="0,0 56,12 0,24 10,12" fill="#182947"/>
+    <polygon points="18,12 -10,-22 8,-22 32,12" fill="#182947"/>
+    <polygon points="18,12 -10,46 8,46 32,12" fill="#182947"/>
+  </g>
+  <!-- 底部复古印刷横条 -->
+  <rect x="36" y="388" width="348" height="34" fill="#182947"/>
+  <text x="210" y="410" text-anchor="middle" fill="#FAF6EE" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="4">全球专线直飞 · 极速航道</text>
+</svg>

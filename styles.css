@@ -1,0 +1,1124 @@
+/* 大机场 dajichang.cfd — 1960年代航空黄金时代平面印刷与实体登机牌风格 */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Montserrat:wght@700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+:root {
+  --paper: #FAF6EE;
+  --paper-card: #FFFDF8;
+  --paper-deep: #F1EADA;
+  --navy: #182947;
+  --navy-soft: #283D63;
+  --vermilion: #D63A22;
+  --vermilion-dark: #B02D19;
+  --slate: #5C7C99;
+  --slate-light: #DCE5EE;
+  --ink-muted: #4A5B73;
+  --rule: #182947;
+  --rule-light: #C8C0AE;
+  --font-display: 'Montserrat', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Consolas', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--font-body);
+  line-height: 1.75;
+  background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 顶部胶印双线横幅导航 */
+.site-header {
+  background-color: var(--paper);
+  border-top: 6px solid var(--vermilion);
+  border-bottom: 2px solid var(--navy);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+}
+
+.brand-emblem {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--navy);
+  background-color: var(--vermilion);
+  color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.brand-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--slate);
+  border: 1px solid var(--slate);
+  padding: 2px 6px;
+  font-weight: 600;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  padding: 8px 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  background-color: var(--navy);
+  color: var(--paper);
+}
+
+.site-nav a.nav-highlight {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+.site-nav a.nav-highlight:hover {
+  background-color: var(--vermilion);
+  color: var(--paper);
+}
+
+/* 复古印章与航空编号标签 */
+.stamp-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--vermilion);
+  border: 2px solid var(--vermilion);
+  padding: 3px 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background-color: var(--paper-card);
+}
+
+.stamp-badge-slate {
+  color: var(--slate);
+  border-color: var(--slate);
+}
+
+.stamp-rotated {
+  transform: rotate(-3deg);
+  display: inline-block;
+}
+
+.mono-code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* 按钮体系 — 全部 >=44px，硬朗胶印风格，无渐变无模糊 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border: 2px solid var(--navy);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--vermilion);
+  color: var(--paper);
+  box-shadow: 4px 4px 0 var(--navy);
+}
+
+.btn-primary:hover {
+  background-color: var(--vermilion-dark);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--navy);
+}
+
+.btn-secondary {
+  background-color: var(--paper-card);
+  color: var(--navy);
+  box-shadow: 4px 4px 0 var(--slate);
+}
+
+.btn-secondary:hover {
+  background-color: var(--navy);
+  color: var(--paper);
+  transform: translate(-1px, -1px);
+}
+
+.btn-navy {
+  background-color: var(--navy);
+  color: var(--paper);
+  box-shadow: 4px 4px 0 var(--vermilion);
+}
+
+.btn-navy:hover {
+  background-color: var(--navy-soft);
+  transform: translate(-1px, -1px);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* 主视觉区：1960 年代航空旅行海报版式 */
+.hero-section {
+  padding: 52px 0 48px;
+  border-bottom: 2px solid var(--navy);
+}
+
+.hero-frame {
+  background-color: var(--paper-card);
+  border: 2px solid var(--navy);
+  box-shadow: 8px 8px 0 var(--navy);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  overflow: hidden;
+}
+
+.hero-copy {
+  padding: 40px 36px;
+  border-right: 2px dashed var(--navy);
+  position: relative;
+}
+
+.hero-meta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 12px;
+  margin-bottom: 22px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-copy h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 2.95rem);
+  line-height: 1.2;
+  margin: 0 0 18px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.hero-copy h1 .accent-red {
+  color: var(--vermilion);
+}
+
+.hero-lead {
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+  margin: 0 0 26px;
+  max-width: 56ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.hero-flight-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--navy);
+  padding-top: 18px;
+  gap: 12px;
+}
+
+.metric-item {
+  border-right: 1px solid var(--rule-light);
+  padding-right: 12px;
+}
+
+.metric-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.metric-num {
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--vermilion);
+  line-height: 1.15;
+}
+
+.metric-label {
+  font-size: 0.82rem;
+  color: var(--slate);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.hero-poster {
+  background-color: var(--paper-deep);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.poster-art-box {
+  border: 2px solid var(--navy);
+  background-color: var(--paper);
+  padding: 12px;
+}
+
+.poster-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--navy);
+  border-top: 1px solid var(--navy);
+  padding-top: 10px;
+}
+
+/* 章节标题区 */
+.section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 3px double var(--navy);
+  padding-bottom: 16px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--vermilion);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-weight: 900;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.section-desc {
+  max-width: 44ch;
+  color: var(--ink-muted);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* 标志性组件：实体登机牌卡片（虚线撕裂线 + 左右半圆缺口 + 纯 CSS 条形码） */
+.boarding-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.boarding-pass {
+  position: relative;
+  background-color: var(--paper-card);
+  border: 2px solid var(--navy);
+  box-shadow: 5px 5px 0 var(--navy);
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.bp-top-bar {
+  background-color: var(--navy);
+  color: var(--paper);
+  padding: 10px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.bp-top-bar.is-featured {
+  background-color: var(--vermilion);
+}
+
+.bp-body {
+  padding: 22px 20px 20px;
+  flex: 1;
+}
+
+.bp-art {
+  width: 100%;
+  height: 132px;
+  border: 1px solid var(--rule-light);
+  background-color: var(--paper);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.bp-art img {
+  max-height: 108px;
+  width: auto;
+}
+
+.bp-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin: 0 0 10px;
+  color: var(--navy);
+}
+
+.bp-body p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+/* 虚线撕裂线与左右半圆形缺口 */
+.bp-tear-line {
+  position: relative;
+  border-top: 2px dashed var(--navy);
+  margin: 0 14px;
+  height: 2px;
+}
+
+.bp-tear-line::before,
+.bp-tear-line::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--paper);
+  border: 2px solid var(--navy);
+}
+
+.bp-tear-line::before {
+  left: -26px;
+  clip-path: inset(0 0 0 50%);
+}
+
+.bp-tear-line::after {
+  right: -26px;
+  clip-path: inset(0 50% 0 0);
+}
+
+.bp-stub {
+  padding: 16px 20px 18px;
+  background-color: var(--paper-deep);
+}
+
+.bp-stub-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--slate);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* 纯 CSS 条形码 */
+.bp-barcode {
+  height: 28px;
+  width: 100%;
+  margin-top: 12px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--navy) 0px,
+    var(--navy) 2px,
+    transparent 2px,
+    transparent 4px,
+    var(--navy) 4px,
+    var(--navy) 7px,
+    transparent 7px,
+    transparent 9px,
+    var(--navy) 9px,
+    var(--navy) 10px,
+    transparent 10px,
+    transparent 13px,
+    var(--navy) 13px,
+    var(--navy) 17px,
+    transparent 17px,
+    transparent 19px,
+    var(--navy) 19px,
+    var(--navy) 20px,
+    transparent 20px,
+    transparent 24px
+  );
+}
+
+/* 横向实体登机牌（用于流媒体与智能解锁、套餐对比） */
+.boarding-horizontal {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  background-color: var(--paper-card);
+  border: 2px solid var(--navy);
+  box-shadow: 6px 6px 0 var(--navy);
+  position: relative;
+}
+
+.bh-main {
+  padding: 28px;
+  border-right: 2px dashed var(--navy);
+  position: relative;
+}
+
+.bh-main::before,
+.bh-main::after {
+  content: "";
+  position: absolute;
+  right: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--paper);
+  border: 2px solid var(--navy);
+  z-index: 2;
+}
+
+.bh-main::before {
+  top: -13px;
+  clip-path: inset(50% 0 0 0);
+}
+
+.bh-main::after {
+  bottom: -13px;
+  clip-path: inset(0 0 50% 0);
+}
+
+.bh-stub {
+  padding: 28px 24px;
+  background-color: var(--paper-deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tag-matrix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.ticket-chip {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border: 1.5px solid var(--navy);
+  background-color: var(--paper);
+  color: var(--navy);
+}
+
+.ticket-chip.chip-red {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+/* 客户端下载专区 */
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.download-card {
+  background-color: var(--paper-card);
+  border: 2px solid var(--navy);
+  box-shadow: 4px 4px 0 var(--slate);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.download-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px dashed var(--rule-light);
+  padding-bottom: 12px;
+  gap: 12px;
+}
+
+.download-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.download-note {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.93rem;
+}
+
+/* 套餐机票对比区（4 档实体机票） */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.ticket-price {
+  font-family: var(--font-mono);
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: var(--vermilion);
+  line-height: 1.1;
+  margin: 12px 0 4px;
+}
+
+.ticket-price span {
+  font-size: 0.92rem;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.ticket-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.ticket-list li {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--rule-light);
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticket-list li:last-child {
+  border-bottom: none;
+}
+
+.ticket-list strong {
+  font-family: var(--font-mono);
+  color: var(--navy);
+}
+
+/* 旅客评价明信片 */
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.postcard {
+  background-color: var(--paper-card);
+  border: 2px solid var(--navy);
+  padding: 24px;
+  box-shadow: 4px 4px 0 var(--navy);
+}
+
+.postcard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1.5px solid var(--navy);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.reviewer-name {
+  font-weight: 900;
+  font-size: 1.05rem;
+}
+
+.reviewer-role {
+  font-size: 0.84rem;
+  color: var(--slate);
+  font-weight: 700;
+}
+
+.postcard-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+
+/* 常见问题手风琴（原生 details/summary，零 JS） */
+.faq-list {
+  display: grid;
+  gap: 14px;
+}
+
+.faq-item {
+  background-color: var(--paper-card);
+  border: 2px solid var(--navy);
+}
+
+.faq-item summary {
+  padding: 18px 22px;
+  font-weight: 800;
+  font-size: 1.02rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--vermilion);
+}
+
+.faq-item[open] summary {
+  border-bottom: 1.5px dashed var(--navy);
+  background-color: var(--paper-deep);
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding: 18px 22px;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+/* 页脚：严格仅保留四个独立页面链接 */
+.site-footer {
+  background-color: var(--navy);
+  color: var(--paper);
+  padding: 36px 0;
+  border-top: 6px solid var(--vermilion);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-links a {
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.footer-links a:hover {
+  border-bottom-color: var(--vermilion);
+}
+
+/* 文章页、资讯聚合页、法律文档与检测页专用布局 */
+.page-banner {
+  padding: 40px 0 32px;
+  border-bottom: 2px solid var(--navy);
+  background-color: var(--paper-deep);
+}
+
+.page-banner h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+  font-weight: 900;
+  margin: 12px 0 10px;
+  line-height: 1.25;
+}
+
+.breadcrumb {
+  font-size: 0.88rem;
+  color: var(--slate);
+  font-weight: 700;
+}
+
+.breadcrumb a {
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+.article-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 32px;
+  padding: 44px 0 64px;
+  align-items: start;
+}
+
+.article-paper {
+  background-color: var(--paper-card);
+  border: 2px solid var(--navy);
+  box-shadow: 6px 6px 0 var(--navy);
+  padding: 36px 40px;
+}
+
+.article-paper h2 {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 900;
+  margin: 34px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--navy);
+  color: var(--navy);
+}
+
+.article-paper h3 {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin: 24px 0 10px;
+  color: var(--vermilion);
+}
+
+.article-paper p {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--navy);
+  text-align: justify;
+}
+
+.article-paper ul, .article-paper ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+
+.article-paper li {
+  margin-bottom: 8px;
+  line-height: 1.8;
+}
+
+.article-paper a {
+  color: var(--vermilion);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.article-sidebar {
+  display: grid;
+  gap: 20px;
+  position: sticky;
+  top: 90px;
+}
+
+.sidebar-card {
+  background-color: var(--paper-card);
+  border: 2px solid var(--navy);
+  box-shadow: 4px 4px 0 var(--slate);
+  padding: 20px;
+}
+
+.sidebar-card h3 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 8px;
+}
+
+.sidebar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sidebar-list a {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy);
+  display: block;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--rule-light);
+}
+
+.sidebar-list a:hover {
+  color: var(--vermilion);
+}
+
+/* 检测页交互控件样式 */
+.diag-panel {
+  background-color: var(--paper-card);
+  border: 2px solid var(--navy);
+  box-shadow: 6px 6px 0 var(--navy);
+  padding: 32px;
+  margin: 36px 0;
+}
+
+.diag-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 18px 0 24px;
+}
+
+.diag-option {
+  border: 2px solid var(--navy);
+  background-color: var(--paper);
+  padding: 14px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 700;
+  min-height: 52px;
+}
+
+.diag-option input {
+  margin-top: 4px;
+  accent-color: var(--vermilion);
+  width: 18px;
+  height: 18px;
+}
+
+.probe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.probe-box {
+  border: 2px solid var(--navy);
+  background-color: var(--paper-deep);
+  padding: 16px;
+}
+
+.probe-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--slate);
+  margin-bottom: 6px;
+}
+
+.probe-val {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.stamp-result {
+  border: 3px double var(--vermilion);
+  background-color: var(--paper);
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.stamp-result.is-slate {
+  border-color: var(--slate);
+}
+
+.stamp-seal {
+  display: inline-block;
+  border: 3px solid var(--vermilion);
+  color: var(--vermilion);
+  font-weight: 900;
+  padding: 6px 14px;
+  font-size: 1.05rem;
+  transform: rotate(-2deg);
+  margin-bottom: 14px;
+}
+
+.doc-box {
+  background-color: var(--paper-card);
+  border: 2px solid var(--navy);
+  box-shadow: 6px 6px 0 var(--navy);
+  padding: 36px;
+  margin: 40px 0 60px;
+}
+
+.doc-box h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 28px 0 12px;
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 6px;
+}
+
+.doc-box h2:first-child {
+  margin-top: 0;
+}
+
+/* 响应式适配：平板与手机端完美单栏 */
+@media (max-width: 980px) {
+  .hero-frame,
+  .boarding-horizontal,
+  .article-layout {
+    grid-template-columns: 1fr;
+  }
+  .hero-copy {
+    border-right: none;
+    border-bottom: 2px dashed var(--navy);
+  }
+  .bh-main {
+    border-right: none;
+    border-bottom: 2px dashed var(--navy);
+  }
+  .bh-main::before,
+  .bh-main::after {
+    display: none;
+  }
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .boarding-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .article-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .site-nav {
+    width: 100%;
+    gap: 4px;
+  }
+  .site-nav a {
+    font-size: 0.88rem;
+    padding: 8px 10px;
+  }
+  .hero-copy,
+  .article-paper,
+  .diag-panel,
+  .doc-box {
+    padding: 22px 18px;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .hero-flight-metrics,
+  .download-grid,
+  .pricing-grid,
+  .review-grid,
+  .diag-options,
+  .probe-grid {
+    grid-template-columns: 1fr;
+  }
+  .metric-item {
+    border-right: none;
+    border-bottom: 1px solid var(--rule-light);
+    padding: 0 0 10px;
+  }
+  .metric-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
